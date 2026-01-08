@@ -1,0 +1,10 @@
+.env
+.DS_Store
+data/*
+!data/.gitkeep
+backups/*
+!backups/.gitkeep
+logs/*
+!logs/.gitkeep
+config/prometheus/rules/*
+!config/prometheus/rules/.gitkeep

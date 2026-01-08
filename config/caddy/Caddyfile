@@ -1,0 +1,17 @@
+# Email for SSL Let's Encrypt.
+{
+	email {$SSL_EMAIL}
+	log {
+		level WARN
+		format console
+	}
+}
+
+# monitoring service
+{$SUBDOMAIN}.{$DOMAIN_NAME} {
+	# Prevents search engines from indexing this site.
+	header X-Robots-Tag "noindex, nofollow"
+
+	# Forwards all traffic to the monitoring service running on port 3000.
+	reverse_proxy grafana:3000
+}
